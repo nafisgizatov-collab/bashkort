@@ -1,0 +1,7 @@
+const fs=require("node:fs")
+const read=f=>fs.readFileSync(f,"utf8")
+const html=read("index.html")
+.replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read("style.css")+'</style>')
+.replaceAll("art.svg","data:image/svg+xml;base64,"+fs.readFileSync("art.svg").toString("base64"))
+.replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>"<script>"+read(f).replace(/characters\/[4-9]\.png/g,p=>"data:image/png;base64,"+fs.readFileSync(p).toString("base64"))+"</script>")
+fs.writeFileSync("Yanhurat.html",html)

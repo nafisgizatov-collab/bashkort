@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+<defs>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter>
+<linearGradient id="fade"><stop stop-color="#f8efd9"/><stop offset=".29" stop-color="#f8efd9" stop-opacity="0"/></linearGradient>
+<g id="tree"><path d="M0 0L-16 0 -7 -20 -14 -18 -4 -36 -10 -34 0 -57 10 -34 5 -36 14 -18 8 -20 17 0" fill="#326658"/></g>
+<g id="apple"><path d="M0 0q1 -16 16 -12Q11 -2 0 0" fill="#efc263"/><path d="M0 0C-22 -8 -12 27 0 21C16 26 20 -8 0 0" fill="#e65430"/><path d="M-7 7l2 -3" stroke="#ffe8aa" stroke-width="3" stroke-linecap="round"/></g>
+<g id="flower" fill="#fff5d5"><ellipse rx="3" ry="9"/><ellipse rx="9" ry="3"/><ellipse rx="3" ry="9" transform="rotate(45)"/><ellipse rx="3" ry="9" transform="rotate(-45)"/><circle r="3" fill="#ef9031"/></g>
+</defs>
+<path fill="#f8efd9" d="M0 0h640v300H0z"/>
+<circle cx="264" cy="104" r="67" fill="#f8bc50"/>
+<path fill="#fffae9" d="M76 90q13 -13 33 -10q23 -42 56 -4q24 -4 45 14M290 57q12 -10 28 -9q14 -27 39 -5q17 -4 37 14"/>
+<path fill="#92b9ac" d="M0 206 Q97 173 137 144T216 132L282 160Q345 123 387 101T506 129L640 88V300H0"/>
+<path fill="#568e80" d="M0 243Q134 201 237 169T371 147Q480 181 640 110V300H0"/>
+<path fill="#f3d288" d="M0 233Q120 222 205 198T504 201L640 300H0"/>
+<path fill="#82b8b2" d="M268 184Q145 210 263 214T133 257L90 300H290Q405 224 279 209T286 184"/>
+<g fill="none" stroke="#244b43" stroke-width="3" stroke-linecap="round"><path d="M147 49q11 1 14 9q3 -11 15 -14M185 32q8 1 10 6q2 -7 10 -9M198 63q7 1 9 6q2 -7 10 -8"/></g>
+<use href="#tree" x="143" y="221"/><use href="#tree" x="166" y="227"/><use href="#tree" transform="translate(193 211) scale(.64)"/><use href="#tree" transform="translate(312 194) scale(.7)"/>
+<path fill="#234941" d="M540 248Q586 157 555 94L485 42L557 76L545 0H621Q568 115 620 248"/>
+<path fill="#245948" d="M361 0Q345 60 417 48Q402 115 482 95Q478 136 544 120Q576 161 640 132V0"/>
+<path fill="#38775a" d="M428 0Q430 61 506 47Q545 96 582 67Q602 100 640 88V0"/>
+<g fill="#9db85a"><path id="leaf" d="M398 13q20 -4 29 18q-20 1 -29 -18"/><use href="#leaf" x="80" y="42"/><use href="#leaf" x="166" y="85"/><use href="#leaf" x="185" y="2"/><use href="#leaf" transform="translate(988 6) scale(-1 1)"/></g>
+<use href="#apple" x="452" y="54"/><use href="#apple" x="528" y="85"/><use href="#apple" x="607" y="44"/><use href="#apple" x="492" y="12"/>
+<path fill="#759445" d="M0 300Q145 241 300 237T640 200V300"/>
+<path fill="#295547" d="M0 300Q133 247 277 267T640 224V300"/>
+<ellipse cx="433" cy="265" rx="125" ry="15" fill="#193e36"/>
+<path fill="#163e39" d="M449 197L535 166L507 197L539 191Q518 219 472 224"/>
+<path fill="#e65a2e" d="M360 166C355 90 455 84 461 157Q467 189 494 206C447 275 334 243 360 166"/>
+<path fill="#ffe4ab" d="M360 165Q402 160 424 215L403 243Q338 227 360 165"/>
+<path fill="#19433d" d="M370 128Q384 100 425 105L409 91Q475 92 466 161Q422 120 370 128"/>
+<path fill="#224842" d="M361 151L330 162L361 169"/>
+<circle cx="387" cy="149" r="7" fill="#192d2a"/><circle cx="389" cy="147" r="2" fill="white"/>
+<path fill="#be3925" d="M413 166Q447 155 476 206Q423 219 413 166"/>
+<path stroke="#f59a4c" stroke-width="3" fill="none" d="M428 177l14 15m-4 -18l16 17"/>
+<path fill="#d54928" stroke="#8a3722" stroke-width="4" d="M284 212L377 230L475 212L447 262L381 274L311 258Z"/>
+<path fill="#fff5d5" d="M292 205Q354 200 379 230Q405 202 467 204L443 252Q401 247 381 269Q358 248 317 251Z"/>
+<path stroke="#d7ad6d" stroke-width="3" fill="none" d="M379 230l2 39M310 216q37 -2 57 16m-50 -6q30 -2 50 14m28 -10q20 -15 53 -14m-51 22q20 -14 46 -12"/>
+<use href="#flower" x="531" y="242"/><use href="#flower" x="562" y="271"/><use href="#flower" x="245" y="261"/><use href="#flower" x="211" y="282"/><use href="#flower" x="604" y="227"/>
+<path fill="#adc160" d="M592 300Q548 230 597 278Q615 162 613 275Q654 228 629 300M275 300Q226 250 275 280Q281 219 291 281Q318 249 305 300"/>
+<path filter="url(#grain)" opacity=".15" d="M0 0h640v300H0z"/>
+<path fill="url(#fade)" d="M0 0h640v300H0z"/>
+</svg>

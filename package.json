@@ -1,0 +1,22 @@
+{
+  "name": "yanhurat",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node scripts/check.cjs",
+    "new": "node scripts/episode.cjs new",
+    "studio": "node scripts/episode.cjs studio",
+    "render": "node scripts/episode.cjs render",
+    "still": "node scripts/episode.cjs still",
+    "sources": "node scripts/sources.cjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  }
+}
