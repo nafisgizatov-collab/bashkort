@@ -7,7 +7,10 @@ for(const name of fs.readdirSync('characters')){
  castImages[path]='data:image/'+(name.endsWith('.png')?'png':'jpeg')+';base64,'+fs.readFileSync(path).toString('base64')
 }
 const html=read("index.html")
-.replace('<script src="treasures.js">',()=>'<script>window.treasureSheet="data:image/png;base64,'+fs.readFileSync("treasures.png").toString("base64")+'"</script><script src="treasures.js">')
+.replace('<script src="treasures.js">',()=>{
+ const sheets=['treasures.png','treasures-2.png'].map(file=>'data:image/png;base64,'+fs.readFileSync(file).toString('base64'))
+ return '<script>window.treasureSheets='+JSON.stringify(sheets)+'</script><script src="treasures.js">'
+})
 .replace('<script src="characters.js">',()=>'<script>window.castImages='+JSON.stringify(castImages)+'</script><script src="characters.js">')
 .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read("style.css")+'</style>')
 .replaceAll("art.svg","data:image/svg+xml;base64,"+fs.readFileSync("art.svg").toString("base64"))

@@ -44,13 +44,23 @@ const root=document.querySelector('#treasures')
 const key='yan.treasures'
 let pocket=new Set()
 try{pocket=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
-const atlas=window.treasureSheet||'treasures.png'
-const sheet=window.treasureSheet?URL.createObjectURL(new Blob([Uint8Array.from(atob(atlas.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'})):atlas
-root.style.setProperty('--sheet','url("'+sheet+'")')
+const sheets=window.treasureSheets?.map(data=>URL.createObjectURL(new Blob([Uint8Array.from(atob(data.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'})))||['treasures.png','treasures-2.png']
+root.style.setProperty('--sheet','url("'+sheets[0]+'")')
+// The second sheet has hand-drawn margins. Bound each vignette independently.
+const borders=[[0,326,646,958,1279,1619],[0,310,655,956,1282,1619],[0,312,617,989,1277,1619]]
+const levels=[0,321,623,971]
+function illustration(i,title){
+ const col=i%5
+ if(i<25)return `<div class="t-art" role="img" aria-label="${title}" style="background-position:${col*25}% ${Math.floor(i/5)*25}%"></div>`
+ const row=Math.floor((i-25)/5),x=borders[row][col],y=levels[row]
+ const w=borders[row][col+1]-x,h=levels[row+1]-y
+ return `<div class="t-art t-extra" role="img" aria-label="${title}"><div style="width:${100*w/Math.max(w,h)}%;height:${100*h/Math.max(w,h)}%;background-image:url('${sheets[1]}');background-size:${161900/w}% ${97100/h}%;background-position:${100*x/(1619-w)}% ${100*y/(971-h)}%"></div></div>`
+}
 root.innerHTML=`<div class="t-intro"><div><small>Деревня Альфинур Вахитовой · 1960–1970-е</small>
 <h1>Детские сокровища</h1>
 <p>Что ребёнок принёс бы домой в кармане? Что показал бы другу, пока взрослые заняты? Выберите одну находку для жеста, звука или паузы между строками.</p>
-<a download="Детские сокровища.png" href="${atlas}">Скачать лист из 25 рисунков ↓</a></div><div class="t-atlas" aria-hidden="true"></div></div>
+<a download="Детские сокровища 01.png" href="${sheets[0]}">Лист 1 · 25 рисунков ↓</a> &nbsp;
+<a download="Детские сокровища 02.png" href="${sheets[1]}">Лист 2 · 15 рисунков ↓</a></div><div class="t-atlas" aria-hidden="true"></div></div>
 <div class="t-tools"><input type="search" aria-label="Поиск сокровищ" placeholder="Например, ручей или Ильяс"><select aria-label="Время года"><option value="">Все сезоны</option><option>Весна</option><option>Лето</option><option>Осень</option><option>Зима</option><option>Весь год</option></select><button class="pocket" aria-pressed="false"></button><button class="reset">Сбросить</button><output></output></div>
 <div class="t-grid"></div>
 <details><summary>Откуда взялись эти образы</summary>
@@ -68,7 +78,7 @@ function render(){
  all.forEach(([title,time,place,first,second,sound],i)=>{
  if((saved&&!pocket.has(title))||(season.value&&time!==season.value&&time!=='Весь год')||!all[i].join(' ').toLowerCase().includes(q.value.toLowerCase().trim()))return
  const item=document.createElement('article')
- const picture=i<25?'<div class="t-art" role="img" aria-label="'+title+'" style="background-position:'+i%5*25+'% '+Math.floor(i/5)*25+'%"></div>':''
+ const picture=illustration(i,title)
  item.innerHTML=picture+`<small>${time} · ${place}</small><h3>${title}</h3><p>${first}</p>${sound?'<details><summary>Ещё один ход</summary><p>'+second+'</p></details>':''}<div class="t-sound">♫ &nbsp;${sound||second}</div><button aria-pressed="${pocket.has(title)}">${pocket.has(title)?'В кармане ✓':'В карман +'}</button>`
  const btn=item.querySelector('button')
  btn.onclick=()=>{

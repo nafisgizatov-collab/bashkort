@@ -12,7 +12,10 @@ for (const name of ['yan-story','yan-art','yan-motion','yan-review','release-rev
 }
 const html = read('Yanhurat.html')
 assert(html.includes(read('treasures.js')))
-assert(html.includes(fs.readFileSync('treasures.png').toString('base64')))
+const sheets=JSON.parse(html.match(/window\.treasureSheets=(\[[^<]+\])<\/script>/)[1])
+for(const [i,file] of ['treasures.png','treasures-2.png'].entries()){
+ assert(sheets[i]==='data:image/png;base64,'+fs.readFileSync(file).toString('base64'),file)
+}
 assert(!html.includes('window.familyPhotos='),'Семейные фотографии должны оставаться локальными')
 for (const file of ['app.js','library.js','characters.js','scripts/episode.cjs','scripts/sources.cjs']) {
   execFileSync(process.execPath,['--check',file])

@@ -90,6 +90,7 @@ dialog .viewer{background:#e6efe5}
 #treasures .t-intro h1{font-size:clamp(32px,5vw,62px);line-height:1.04;margin:14px 0}
 #treasures .t-atlas,#treasures .t-art{background-image:var(--sheet);aspect-ratio:1;background-size:100%;border-radius:14px}
 #treasures .t-art{background-size:500%;width:min(100%,190px);align-self:center;margin-bottom:16px}
+#treasures .t-extra{display:grid;place-items:center;overflow:hidden;background:#fff7eb}
 #treasures small{color:#94432d;font:600 14px/1.5 system-ui}
 #treasures .t-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
 #treasures input,#treasures select,#treasures button,#visitTreasures{border:1px solid #c2cec6;padding:10px 14px;border-radius:20px;max-width:100%;color:inherit;background:#fff;font:inherit}
