@@ -32,7 +32,7 @@ if(![...fav].some(t=>t.includes(' · '))){
  }catch{}
 }
 const inPage=r=>family.has(key(r))||!!r[7].offline
-const status=r=>family.has(key(r))?'Семейный текст':r[3]?r[3]+' · Уфа':r[5].includes('dict')?'Цитата · нужна сверка':r[7].complete?'Целиком · офлайн':r[7].offline?'Отрывок · офлайн':r[7].tentative?(r[7].read?'Цитата · нужна сверка':'Авторство уточняется'):r[7].read?'Текст · PDF':'Только описание'
+const status=r=>r[7].verify?'Текст · нужна сверка':family.has(key(r))?'Семейный текст':r[3]?r[3]+' · Уфа':r[5].includes('dict')?'Цитата · нужна сверка':r[7].complete?'Целиком · офлайн':r[7].offline?'Отрывок · офлайн':r[7].tentative?(r[7].read?'Цитата · нужна сверка':'Авторство уточняется'):r[7].read?'Текст · PDF':'Только описание'
 const dialog=$('dialog')
 function details(i){
  dialog.classList.remove('wide');const r=records[i],m=r[7],id=key(r),text=family.get(id)||m.offline
@@ -43,7 +43,7 @@ function details(i){
  $('#detail').innerHTML=tag(r)+'<h2 lang="ba">'+id+'</h2>'+r[1]+
  (text||m.quote?'<p class="over">'+(family.has(id)?'Семейный текст':m.offline?m.note:'Цитата на башкирском')+'</p><blockquote lang="ba"></blockquote>':'')+
  (m.pdf?'<a class="read" href="'+m.pdf+'" target="_blank" rel="noopener">Открыть PDF с компьютера</a>':m.read?'<a class="read" target="_blank" rel="noopener" href="'+sources[m.read][1]+'">'+(m.part?'Открыть отрывок · PDF, стр. 77':m.read==='c14'?'Открыть стихотворение · PDF, стр. 72':'Читать в подборке ↗')+'</a>':'')+
- (r[4]?'<p>'+r[4]+'</p>':'')+archive+
+ (m.verify?'<p>'+m.verify+'</p>':'')+(r[4]?'<p>'+r[4]+'</p>':'')+archive+
  (items?'<h3>'+(r[3]?'Из содержания':'В сборниках')+'</h3>'+items:'')+
  '<details><summary>Семейный архив · '+(text?'изменить':'добавить')+' текст</summary><p>Вставьте текст или выберите TXT в кодировке UTF-8. Сохранённая копия доступна в этом браузере для этого файла. Храните оригинал отдельно.</p><input type="file" accept=".txt,text/plain" aria-label="Загрузить TXT"><textarea lang="ba" aria-label="Текст произведения" rows="8"></textarea><button class="save">Сохранить текст</button><span role="status"></span></details>'+
  (year?'<p>Поиск в каталоге по автору «'+(year===1962?'Вәхитова, Әлфинур':'Вахитова, Альфинур')+'».</p>':'')+
@@ -100,7 +100,7 @@ function render(){
  renderQuotes(q)
  const ids=records.map((_,i)=>i).filter(i=>{
  let r=records[i],m=r[7]
- return (!only||fav.has(key(r)))&&[true,/стих/i.test(r[2]),/Сказк|сказк|Рассказ/.test(r[2]),!!r[3],inPage(r),family.has(key(r))][mode]&&normalize([...r.slice(0,5),m.offline||m.quote,...(m.years||[]),family.get(key(r))].join(' ')).includes(q)
+ return (!only||fav.has(key(r)))&&[true,/стих/i.test(r[2]),/Сказк|сказк|Рассказ/.test(r[2]),!!r[3],inPage(r),family.has(key(r))||!!m.scans][mode]&&normalize([...r.slice(0,5),m.offline||m.quote,...(m.years||[]),family.get(key(r))].join(' ')).includes(q)
  })
  $('#list').innerHTML=[0,1].map(g=>{
  let group=ids.filter(i=>+!!records[i][3]===g)
@@ -161,6 +161,11 @@ function showPage(i){
  $('#closePage').onclick=closePage
  $('#info').onclick=()=>details(i)
  const target=$('#page .document')
+ if(m.verify){
+ const note=document.createElement('p')
+ note.textContent=m.verify
+ target.before(note)
+ }
  if(text){
  $('#page small').textContent=saved?'Семейный архив · доступно без интернета в этом браузере':m.note+' · офлайн'
  const body=document.createElement('div')
@@ -168,6 +173,24 @@ function showPage(i){
  body.className='manuscript'+(m.part?' prose':'')
  body.textContent=text
  target.append(body)
+ if(m.scans){
+ const gallery=document.createElement('div')
+ for(const path of m.scans){
+ const img=new Image()
+ img.alt='Страница из семейного экземпляра · '+r[0]
+ img.onload=()=>{
+  target.classList.add('facsimile')
+  if(!gallery.parentNode)target.append(gallery)
+  zoom.hidden=img.hidden=false
+ }
+ const zoom=document.createElement('button')
+ zoom.hidden=img.hidden=true
+ zoom.textContent='Увеличить оригинал'
+ zoom.onclick=()=>{zoom.textContent=gallery.classList.toggle('zoomed')?'Уменьшить оригинал':'Увеличить оригинал'}
+ gallery.append(zoom,img)
+ img.src=path
+ }
+ }
  let size=22
  for(let change of [-2,2]){
  const button=document.createElement('button')

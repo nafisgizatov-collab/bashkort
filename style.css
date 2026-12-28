@@ -80,3 +80,9 @@ dialog .viewer{background:#e6efe5}
 .online-source summary{font-weight:600;cursor:pointer;padding:9px 0}
 #page .manuscript{padding:clamp(16px,3vw,34px);line-height:1.55}
 @media(max-width:540px){#page .manuscript{font-size:18px}}
+.facsimile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.facsimile>div:last-child{max-height:70dvh;overflow:auto;border-radius:14px;background:#fffefa}
+.facsimile img{width:100%;display:block}
+.facsimile .zoomed img{width:max(155%,720px);max-width:none}
+.facsimile button{position:sticky;top:6px;left:8px;margin:6px 0;background:#fffefa}
+@media(max-width:760px){.facsimile{grid-template-columns:minmax(0,1fr)}}
