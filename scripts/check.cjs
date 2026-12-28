@@ -11,6 +11,8 @@ for (const name of ['yan-story','yan-art','yan-motion','yan-review','release-rev
   assert(read('AGENTS.md').includes(dir+'/SKILL.md'),name)
 }
 const html = read('Yanhurat.html')
+assert(html.includes(read('treasures.js')))
+assert(html.includes(fs.readFileSync('treasures.png').toString('base64')))
 assert(!html.includes('window.familyPhotos='),'Семейные фотографии должны оставаться локальными')
 for (const file of ['app.js','library.js','characters.js','scripts/episode.cjs','scripts/sources.cjs']) {
   execFileSync(process.execPath,['--check',file])
