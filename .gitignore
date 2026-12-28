@@ -1,0 +1,27 @@
+.venv/
+silero/*.jit*
+**/__pycache__/
+
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.preview.json
+*.mp4
+*.mov
+*.wav
+.render-tmp/
+.remotion/
+speech-cache/
+library/pdf/
+library/family/
+Запрос в библиотеку.txt
+episodes/01-almagastar/*
+!episodes/01-almagastar/board-v01.png
+!episodes/01-almagastar/storyboard-v01.pdf
+!episodes/01-almagastar/README.md
+silero/
+out/

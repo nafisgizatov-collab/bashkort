@@ -1,0 +1,4 @@
+interface:
+  display_name: "Приёмка перед выпуском"
+  short_description: "Независимые критики мультфильмов «Йәнһүрәт»"
+  default_prompt: "Проведи $release-review текущей версии серии и собери правки по таймкодам."
