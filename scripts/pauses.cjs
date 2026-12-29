@@ -2,7 +2,7 @@
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
 
-function compact(wav, protect = []) {
+function readPCM16(wav) {
   const tag = i => wav.toString('ascii', i, i + 4)
   assert(tag(0) === 'RIFF' && tag(8) === 'WAVE' && wav.readUInt32LE(4) + 8 === wav.length, 'Invalid WAV')
   let fmt, data
@@ -21,6 +21,11 @@ function compact(wav, protect = []) {
   const frames = data.length / stride
   assert([1, 2].includes(channels) && rate >= 8000 && rate <= 192000 &&
     fmt.readUInt16LE(12) === stride && Number.isInteger(frames), 'Invalid audio format')
+  return {fmt,data,rate,channels,stride,frames}
+}
+
+function compact(wav, protect = []) {
+  const {fmt,data,rate,channels,stride,frames} = readPCM16(wav)
   for (const [a,b] of protect) assert(a >= 0 && b > a && b <= frames / rate, 'Invalid protected interval')
   const sample = i => data.readInt16LE(i * 2)
   const block = Math.round(rate * .01)
@@ -99,4 +104,4 @@ if (require.main === module) {
   fs.writeFileSync(log, JSON.stringify({src,dst,...report},null,2)+'\n', {flag:'wx'})
   console.log(report.before, '→', report.after, 's', report.edits.length, 'edits', log)
 }
-module.exports = {compact}
+module.exports = {compact,readPCM16}
