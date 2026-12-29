@@ -1,0 +1,22 @@
+{
+  "name": "В. Калмантаева",
+  "role": "рассказчица",
+  "language": "Bashkir",
+  "audio": "narrator/kalmantaeva-3759.wav",
+  "sha256": "e70fadf020c60d50a0619253f6875f4a6855457e3540a22deff56148e6f7b477",
+  "ref_text": "Шунда инде китте алыш, китте сабыш, бындай һуғышты беҙҙең килер быуындар ҙа күрмәҫ.",
+  "sample_rate": 16000,
+  "duration_seconds": 6.76,
+  "source": {
+    "title": "Алдар менән Зөһрә",
+    "collection": "БРСБС / Bashkorttele",
+    "recording": "data/aldar-i-zuhra/0041.mp3",
+    "start_seconds": 917.48,
+    "end_seconds": 924.24,
+    "dataset": "AigizK/bashkir-brsbs-rover5-llm-high-confidence",
+    "split": "train",
+    "row": 3759,
+    "id": "aldar-i-zuhra_0041_s00116",
+    "license": "CDLA-Permissive-2.0"
+  }
+}
