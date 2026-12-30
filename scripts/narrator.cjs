@@ -2,7 +2,8 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const {createHash} = require('node:crypto')
-const profile = require('../narrator/default.json')
+const fast = process.argv.includes('--fast')
+const profile = fast ? require('../narrator/fast.json') : require('../narrator/default.json')
 const root = path.resolve(__dirname, '..')
 const file = path.join(root, profile.audio)
 const {source} = profile
@@ -35,8 +36,17 @@ async function restore() {
 }
 
 async function main() {
+  if (process.argv.includes('--lab')) {
+    if (!fast) throw new Error('Для проверки быстрого чтения укажите --fast --lab')
+    for (const key of ['adapter', 'tokens']) {
+      const local = profile.lab[key]
+      const digest = createHash('sha256').update(fs.readFileSync(path.join(root, local))).digest('hex')
+      if (digest !== profile.lab[key + '_sha256']) throw new Error('Не совпадает SHA-256 ' + local)
+      console.log(local, 'SHA-256 совпадает')
+    }
+  }
   if (!fs.existsSync(file)) {
-    if (!process.argv.includes('--restore')) throw new Error('Нет записи. Выполните node scripts/narrator.cjs --restore')
+    if (!process.argv.includes('--restore')) throw new Error('Нет записи. Выполните node scripts/narrator.cjs ' + (fast ? '--fast ' : '') + '--restore')
     const bytes = await restore()
     verify(bytes)
     fs.writeFileSync(file, bytes, {flag: 'wx'})

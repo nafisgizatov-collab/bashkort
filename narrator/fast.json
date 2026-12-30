@@ -1,0 +1,31 @@
+{
+  "name": "В. Калмантаева",
+  "role": "рассказчица",
+  "language": "Bashkir",
+  "audio": "narrator/kalmantaeva-3540.wav",
+  "sha256": "bb13f88ca013f4d3d52c16bbe5a505ac33f63eac67dffb6ac9460c23cf7cdd0b",
+  "ref_text": "Бүләк аттарҙы етәкләп, бөтәһе лә беҙҙең арттан ыңғайланы.",
+  "sample_rate": 16000,
+  "duration_seconds": 3.68,
+  "source": {
+    "title": "Алдар менән Зөһрә",
+    "collection": "БРСБС / Bashkorttele",
+    "recording": "data/aldar-i-zuhra/0037.mp3",
+    "start_seconds": 363.76,
+    "end_seconds": 367.44,
+    "dataset": "AigizK/bashkir-brsbs-rover5-llm-high-confidence",
+    "split": "train",
+    "row": 3540,
+    "id": "aldar-i-zuhra_0037_s00042",
+    "license": "CDLA-Permissive-2.0"
+  },
+  "lab": {
+    "adapter": "out/omnivoice-lab/ba05/epoch2/adapter_model.safetensors",
+    "adapter_sha256": "8893c313db3c58ea996434d830681da76327c5f10d24208c3bc49e7d2635207a",
+    "tokens": "out/omnivoice-lab/ba05/3540.safetensors",
+    "tokens_sha256": "909b330b7760a72bdbc8a40aa0eb1f0714ff8a4cd89dffa052a0754c3a7a364e",
+    "num_step": 20,
+    "speed": 1.0,
+    "example": "out/omnivoice-lab/kitabym-fast/reading-v01.wav"
+  }
+}
